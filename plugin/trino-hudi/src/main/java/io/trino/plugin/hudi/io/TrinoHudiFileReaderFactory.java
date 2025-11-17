@@ -17,6 +17,7 @@ import org.apache.avro.Schema;
 import org.apache.avro.generic.IndexedRecord;
 import org.apache.hudi.common.config.HoodieConfig;
 import org.apache.hudi.common.util.Option;
+import org.apache.hudi.io.hadoop.HoodieAvroParquetReader;
 import org.apache.hudi.io.storage.HoodieAvroBootstrapFileReader;
 import org.apache.hudi.io.storage.HoodieFileReader;
 import org.apache.hudi.io.storage.HoodieFileReaderFactory;
@@ -29,7 +30,7 @@ import java.io.IOException;
 /**
  * {@link HoodieFileReaderFactory} implementation for Trino Hudi connector
  * that is Hadoop-independent.
- * Note that this reader factory is only used for reading log files and bootstrap files now.
+ * Note that this reader factory is used for reading log files, bootstrap files, and archived timeline parquet files.
  */
 public class TrinoHudiFileReaderFactory
         extends HoodieFileReaderFactory
@@ -42,7 +43,7 @@ public class TrinoHudiFileReaderFactory
     @Override
     protected HoodieFileReader<IndexedRecord> newParquetFileReader(StoragePath path)
     {
-        throw new UnsupportedOperationException("TrinoHudiFileReaderFactory does not support Parquet file reader");
+        return new HoodieAvroParquetReader(storage, path);
     }
 
     @Override

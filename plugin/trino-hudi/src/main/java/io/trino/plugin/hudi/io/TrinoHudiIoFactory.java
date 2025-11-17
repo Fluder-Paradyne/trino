@@ -17,6 +17,7 @@ import org.apache.hudi.common.fs.ConsistencyGuard;
 import org.apache.hudi.common.model.HoodieFileFormat;
 import org.apache.hudi.common.model.HoodieRecord;
 import org.apache.hudi.common.util.FileFormatUtils;
+import org.apache.hudi.common.util.ParquetUtils;
 import org.apache.hudi.io.storage.HoodieFileReaderFactory;
 import org.apache.hudi.io.storage.HoodieFileWriterFactory;
 import org.apache.hudi.io.storage.HoodieIOFactory;
@@ -50,7 +51,10 @@ public class TrinoHudiIoFactory
     @Override
     public FileFormatUtils getFileFormatUtils(HoodieFileFormat fileFormat)
     {
-        throw new UnsupportedOperationException("TrinoHudiIoFactory does not support FileFormatUtils");
+        if (fileFormat == HoodieFileFormat.PARQUET) {
+            return new ParquetUtils();
+        }
+        throw new UnsupportedOperationException("TrinoHudiIoFactory does not support FileFormatUtils for format: " + fileFormat);
     }
 
     @Override
